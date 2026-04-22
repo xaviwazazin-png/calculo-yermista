@@ -1,0 +1,354 @@
+:root {
+  --bg-start: #f5fff7;
+  --bg-end: #dff7ec;
+  --card: rgba(255, 255, 255, 0.88);
+  --text: #133126;
+  --muted: #5f7a6e;
+  --primary: #1f9d61;
+  --primary-dark: #157249;
+  --accent: #ffb84d;
+  --danger: #d94b4b;
+  --success: #2eaf68;
+  --shadow: 0 18px 45px rgba(31, 74, 54, 0.18);
+  --radius: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.95), transparent 35%),
+    linear-gradient(160deg, var(--bg-start), var(--bg-end));
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.app-shell {
+  width: min(100%, 520px);
+  min-height: min(92vh, 780px);
+  background: var(--card);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  position: relative;
+}
+
+.app-shell::before,
+.app-shell::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.app-shell::before {
+  width: 180px;
+  height: 180px;
+  right: -70px;
+  top: -60px;
+  background: rgba(255, 184, 77, 0.18);
+}
+
+.app-shell::after {
+  width: 150px;
+  height: 150px;
+  left: -50px;
+  bottom: -40px;
+  background: rgba(31, 157, 97, 0.15);
+}
+
+.screen {
+  display: none;
+  min-height: min(92vh, 780px);
+  padding: 34px 26px 26px;
+  position: relative;
+  z-index: 1;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.fade-in {
+  animation: fadeIn 650ms ease both;
+}
+
+.app-logo {
+  object-fit: contain;
+  filter: drop-shadow(0 10px 22px rgba(19, 49, 38, 0.14));
+}
+
+.app-logo--lobby {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 18px;
+}
+
+.app-logo--game {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 18px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.9rem);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.3rem);
+}
+
+.subtitle,
+.feedback,
+.record-panel span,
+.score-card span,
+.summary-card p,
+.time-label {
+  color: var(--muted);
+}
+
+.subtitle {
+  margin: 14px 0 30px;
+  font-size: 1.05rem;
+  max-width: 26ch;
+}
+
+.actions {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+.mode-button,
+.submit-button {
+  border: 0;
+  border-radius: 18px;
+  padding: 18px 20px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.mode-button,
+.submit-button {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(31, 157, 97, 0.28);
+}
+
+.mode-button--secondary {
+  background: linear-gradient(135deg, #ffcb6e, #f19f2b);
+  box-shadow: 0 12px 24px rgba(241, 159, 43, 0.28);
+}
+
+.mode-button:hover,
+.submit-button:hover,
+.mode-button:focus-visible,
+.submit-button:focus-visible {
+  transform: translateY(-2px);
+}
+
+.record-panel,
+.game-topbar,
+.summary-card,
+.exercise-card {
+  width: 100%;
+}
+
+.record-panel,
+.summary-card,
+.exercise-card,
+.score-card {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(212, 235, 223, 0.9);
+  border-radius: 22px;
+  box-shadow: 0 8px 24px rgba(19, 49, 38, 0.08);
+}
+
+.record-panel {
+  margin-top: 26px;
+  padding: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.record-panel strong,
+.summary-card strong {
+  font-size: 2rem;
+}
+
+.game-topbar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.score-card {
+  padding: 16px 12px;
+}
+
+.score-card strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.7rem;
+}
+
+.exercise-card {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  padding: 24px 20px;
+}
+
+.feedback {
+  min-height: 24px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.problem {
+  font-size: clamp(3rem, 9vw, 4.8rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  transition: color 220ms ease, transform 220ms ease;
+}
+
+.problem.correct {
+  color: var(--success);
+  transform: scale(1.03);
+}
+
+.problem.incorrect {
+  color: var(--danger);
+  transform: scale(0.98);
+}
+
+#answer-form {
+  display: grid;
+  gap: 12px;
+}
+
+#answer-input {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 2px solid rgba(31, 157, 97, 0.2);
+  font: inherit;
+  font-size: 1.2rem;
+  text-align: center;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+#answer-input:focus {
+  border-color: rgba(31, 157, 97, 0.75);
+  box-shadow: 0 0 0 4px rgba(31, 157, 97, 0.12);
+}
+
+.timer-wrap {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.timer-track {
+  width: 100%;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(31, 157, 97, 0.12);
+  overflow: hidden;
+}
+
+.timer-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #31c36c, #f0b54d, #e26755);
+  border-radius: inherit;
+  transform-origin: left center;
+  transition: width 1s linear, background 180ms ease;
+}
+
+.time-label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.summary-card {
+  margin-top: 16px;
+  padding: 18px;
+}
+
+.summary-card p {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 540px) {
+  body {
+    padding: 10px;
+  }
+
+  .app-shell,
+  .screen {
+    min-height: 100vh;
+    border-radius: 24px;
+  }
+
+  .screen {
+    padding: 24px 18px 20px;
+  }
+
+  .mode-button,
+  .submit-button {
+    padding: 16px 18px;
+  }
+
+  .problem {
+    font-size: clamp(2.7rem, 14vw, 4rem);
+  }
+}
